@@ -1,5 +1,12 @@
 # @zeste/services
 
+## 0.3.1
+
+### Patch Changes
+
+- 111472a: Withdrawing consent now purges cookies missing from the tarteaucitron lists of ClickDimensions, Collect.chat, etracker, Piximedia, PureChat, Reddit, Snapchat, TikTok and Twitter (X) UWT.
+- @zeste/core@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes
