@@ -1,5 +1,17 @@
 # @zeste/services
 
+## 0.3.0
+
+### Minor Changes
+
+- 44433dc: Catalog generated from tarteaucitron.js 1.39.0.
+
+### Patch Changes
+
+- 60d5ba1: Withdrawing consent now purges the cookies declared in the catalog even when the loaded tarteaucitron code lists none. Quantcast declares `__qca`.
+- Updated dependencies [60d5ba1]
+  - @zeste/core@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes
