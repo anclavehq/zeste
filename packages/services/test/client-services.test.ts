@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createConsent, memoryStorage, type ConsentManager } from '@zeste/core';
 import { configureTarteaucitron, resetTarteaucitron } from '@zeste/core/tarteaucitron';
 import { messages as fr } from '../src/i18n/fr.ts';
-import { gtag, matomo, matomocloud, plausible, youtube } from '../src/index.ts';
+import { gtag, matomo, matomocloud, plausible, quantcast, youtube } from '../src/index.ts';
 
 const scripts = () => [...document.head.querySelectorAll('script')].map((s) => s.getAttribute('src'));
 let consent: ConsentManager;
@@ -45,6 +45,15 @@ describe('gtag (GA4)', () => {
     const consent = await start([gtag({ gtagUa: 'G-ABC123' })], { gtag: 'true' });
     consent.deny('gtag');
     expect(consent.getSnapshot().needsReload).toBe(true);
+  });
+});
+
+describe('quantcast', () => {
+  it('purges __qca when consent is withdrawn, although the tarteaucitron list is empty', async () => {
+    const consent = await start([quantcast({ quantcastId: 'p-TEST' })], { quantcast: 'true' });
+    document.cookie = '__qca=P0-1; path=/';
+    consent.deny('quantcast');
+    expect(document.cookie).not.toContain('__qca');
   });
 });
 
