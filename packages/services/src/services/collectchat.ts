@@ -19,7 +19,7 @@ export function collectchat(options: CollectchatOptions) {
       type: "other",
       uri: "https://collect.chat/privacy/",
       needConsent: true,
-      cookies: [],
+      cookies: ["collect_chat_page_load"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

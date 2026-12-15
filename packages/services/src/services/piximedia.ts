@@ -22,7 +22,7 @@ export function piximedia(options?: PiximediaOptions) {
       type: "ads",
       uri: "https://piximedia.com/privacy/",
       needConsent: true,
-      cookies: [],
+      cookies: ["pmsi","pmpam","pmpi"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

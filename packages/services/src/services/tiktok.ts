@@ -20,7 +20,7 @@ export function tiktok(options: TiktokOptions) {
       type: "analytic",
       uri: "https://www.tiktok.com/legal/tiktok-website-cookies-policy",
       needConsent: true,
-      cookies: [],
+      cookies: ["_ttp","_tt_enable_cookie","ttcsid"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

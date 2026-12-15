@@ -19,7 +19,7 @@ export function twitteruwt(options: TwitteruwtOptions) {
       type: "analytic",
       uri: "https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html",
       needConsent: true,
-      cookies: [],
+      cookies: ["_twclid","_twsid","_twpid"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

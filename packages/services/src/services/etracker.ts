@@ -19,7 +19,7 @@ export function etracker(options: EtrackerOptions) {
       type: "analytic",
       uri: "https://www.etracker.com/en/data-protection.html",
       needConsent: true,
-      cookies: [],
+      cookies: ["_et_coid"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

@@ -20,7 +20,7 @@ export function clickdimensions(options?: ClickdimensionsOptions) {
       type: "ads",
       uri: "https://clickdimensions.com/legal/privacy-policy/",
       needConsent: true,
-      cookies: [],
+      cookies: ["cusid"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,
