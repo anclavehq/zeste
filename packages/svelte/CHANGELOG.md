@@ -1,5 +1,12 @@
 # @zeste/svelte
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [60d5ba1]
+  - @zeste/core@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes

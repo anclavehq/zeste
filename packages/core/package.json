@@ -1,6 +1,6 @@
 {
   "name": "@zeste/core",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Headless, framework-agnostic cookie consent engine, compatible with the tarteaucitron.js service catalog",
   "type": "module",
   "license": "MIT",

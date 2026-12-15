@@ -1,5 +1,11 @@
 # @zeste/core
 
+## 0.3.0
+
+### Patch Changes
+
+- 60d5ba1: Withdrawing consent now purges the cookies declared in the catalog even when the loaded tarteaucitron code lists none. Quantcast declares `__qca`.
+
 ## 0.2.1
 
 No changes in this release.
