@@ -19,7 +19,7 @@ export function quantcast(options: QuantcastOptions) {
       type: "ads",
       uri: "https://legal.quantcast.com/",
       needConsent: true,
-      cookies: [],
+      cookies: ["__qca"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

@@ -370,10 +370,10 @@ export function defineTacService(meta: TacServiceMeta, options: object = {}): Se
     category: meta.type,
     privacyUrl: meta.uri || undefined,
     needsConsent: meta.needConsent,
-    // After loading, read the live list (some services extend it, e.g. matomo).
+    // After loading, also read the live list (some services extend it, e.g. matomo).
     get cookies() {
-      if (service?.cookies) return service.cookies;
-      return typeof meta.cookies === 'function' ? meta.cookies({ user }) : meta.cookies;
+      const declared = typeof meta.cookies === 'function' ? meta.cookies({ user }) : meta.cookies;
+      return service?.cookies ? [...new Set([...declared, ...service.cookies])] : declared;
     },
     embed: meta.embed,
     embedClasses: meta.embedClasses,
