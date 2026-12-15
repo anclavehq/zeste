@@ -1,5 +1,11 @@
 # @zeste/vue
 
+## 0.3.1
+
+### Patch Changes
+
+- @zeste/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes
