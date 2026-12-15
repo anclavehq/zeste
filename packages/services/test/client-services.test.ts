@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createConsent, memoryStorage, type ConsentManager } from '@zeste/core';
 import { configureTarteaucitron, resetTarteaucitron } from '@zeste/core/tarteaucitron';
 import { messages as fr } from '../src/i18n/fr.ts';
-import { gtag, matomo, matomocloud, plausible, quantcast, youtube } from '../src/index.ts';
+import { EXTRA_COOKIES } from '../scripts/extra-cookies.ts';
+import { catalog } from '../src/catalog.ts';
+import * as services from '../src/index.ts';
+import { gtag, matomo, matomocloud, plausible, youtube } from '../src/index.ts';
+import { factoryOf, fixtureOptions } from './fixtures.ts';
 
 const scripts = () => [...document.head.querySelectorAll('script')].map((s) => s.getAttribute('src'));
 let consent: ConsentManager;
@@ -48,12 +52,15 @@ describe('gtag (GA4)', () => {
   });
 });
 
-describe('quantcast', () => {
-  it('purges __qca when consent is withdrawn, although the tarteaucitron list is empty', async () => {
-    const consent = await start([quantcast({ quantcastId: 'p-TEST' })], { quantcast: 'true' });
-    document.cookie = '__qca=P0-1; path=/';
-    consent.deny('quantcast');
-    expect(document.cookie).not.toContain('__qca');
+describe('cookies missing from the tarteaucitron lists', () => {
+  it.each(Object.entries(EXTRA_COOKIES))('%s: purged when consent is withdrawn', async (key, names) => {
+    const entry = catalog.find((e) => e.key === key)!;
+    // some snippets insert their tag before the first <script> of the page
+    document.head.innerHTML = '<script></script>';
+    const consent = await start([factoryOf(services, entry.exportName)(fixtureOptions(entry))], { [key]: 'true' });
+    for (const name of names) document.cookie = `${name}=x; path=/`;
+    consent.deny(key);
+    for (const name of names) expect(document.cookie).not.toContain(`${name}=`);
   });
 });
 

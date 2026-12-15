@@ -21,7 +21,7 @@ export function snapchat(options: SnapchatOptions) {
       type: "analytic",
       uri: "https://snap.com/fr-FR/privacy/privacy-policy",
       needConsent: true,
-      cookies: [],
+      cookies: ["_scid","_scid_r"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

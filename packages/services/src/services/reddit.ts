@@ -22,7 +22,7 @@ export function reddit(options: RedditOptions) {
       type: "ads",
       uri: "https://business.reddithelp.com/helpcenter/s/article/Reddit-Advertising-Policy-Overview",
       needConsent: true,
-      cookies: [],
+      cookies: ["_rdt_uuid"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,

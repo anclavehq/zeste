@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXTRA_COOKIES } from './extra-cookies.ts';
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,12 +70,6 @@ interface Entry {
   embedClasses: string[];
   body: string;
 }
-
-// Cookies set by a service but missing from its tarteaucitron list (checked in the vendor script),
-// so that they are purged when consent is withdrawn.
-const EXTRA_COOKIES: Record<string, string[]> = {
-  quantcast: ['__qca'],
-};
 
 const warnings: string[] = [];
 const entries: Entry[] = [];

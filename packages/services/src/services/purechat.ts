@@ -19,7 +19,7 @@ export function purechat(options: PurechatOptions) {
       type: "support",
       uri: "https://www.purechat.com/privacy",
       needConsent: true,
-      cookies: [],
+      cookies: ["purechatAuthv5","prodvtftwPID"],
       embed: false,
       hasFallback: false,
       preConsentRequests: false,
