@@ -13,7 +13,7 @@
 | `@zeste/react` | React 18/19: `useZeste()` hook, `<ZesteProvider>`, `<ConsentGate>`, draft preferences, SSR (Next.js App Router) |
 | `@zeste/vue` | Vue 3: reactive state, `v-model` on the preferences and the draft, `<ZesteProvider>`, `<ConsentGate>`, SSR (Nuxt) |
 | `@zeste/browser` | zeste as a `<script>` tag for sites without a JavaScript framework (WordPress, static sites): ready-made banner, drop-in replacement for tarteaucitron.js |
-| `zeste` (CLI) | `npx zeste add`: banner, preferences and placeholder copied into your project, to edit. Ready-made for Bits UI, Ark UI, shadcn-svelte (Svelte), Radix, Ark UI, shadcn/ui (React) and Reka UI, Ark UI, shadcn-vue (Vue); with any other UI, start from one and swap the imports |
+| `@zeste/cli` | `npx @zeste/cli add`: banner, preferences and placeholder copied into your project, to edit. Ready-made for Bits UI, Ark UI, shadcn-svelte (Svelte), Radix, Ark UI, shadcn/ui (React) and Reka UI, Ark UI, shadcn-vue (Vue); with any other UI, start from one and swap the imports |
 | `examples/vanilla` | Demo without a framework |
 | `examples/sveltekit` | SvelteKit 3 demo (SSR, adapter-node) in plain HTML, no UI library |
 | `examples/nextjs` | The same demo with Next.js 16 (App Router, SSR) |
@@ -59,11 +59,11 @@ the preferences, and the `<div class="youtube_player">` markup still works. Only
 page language are downloaded (the engine and the interface weigh 17 kB gzipped). `window.zeste` exposes
 `open()`, `acceptAll()`, `denyAll()`, `has(key)`… for the page's own scripts.
 
-## Getting started: `npx zeste init`
+## Getting started: `npx @zeste/cli init`
 
 ```sh
-npx zeste init             # writes lib/consent.ts (in src/, Nuxt's app/ or the root)
-npx zeste init --dry-run   # report only
+npx @zeste/cli init             # writes lib/consent.ts (in src/, Nuxt's app/ or the root)
+npx @zeste/cli init --dry-run   # report only
 ```
 
 Without a `package.json` (a site without npm), it writes `zeste.config.js` for the `<script>` version instead
@@ -204,15 +204,15 @@ const messages = await loadMessages(language);
 
 A site in a single language can keep importing it directly: `import { messages } from '@zeste/services/i18n/fr'`.
 
-## With your UI library: `npx zeste add`
+## With your UI library: `npx @zeste/cli add`
 
 zeste is headless: it works with any UI, including your own components (see the end of this section).
 `zeste add` is a shortcut that writes a first version with the libraries below, Tailwind classes included.
 
 ```sh
-npx zeste add                  # detects the framework, then shadcn (components.json), Ark UI, Bits UI / Radix / Reka UI
-npx zeste add --ui ark         # or explicitly: bits | ark | shadcn (Svelte), radix | ark | shadcn (React), reka | ark | shadcn (Vue)
-npx zeste add --style pelure   # two styles: zeste (default, understated, lemon accent) | pelure (flat, thick outlines)
+npx @zeste/cli add                  # detects the framework, then shadcn (components.json), Ark UI, Bits UI / Radix / Reka UI
+npx @zeste/cli add --ui ark         # or explicitly: bits | ark | shadcn (Svelte), radix | ark | shadcn (React), reka | ark | shadcn (Vue)
+npx @zeste/cli add --style pelure   # two styles: zeste (default, understated, lemon accent) | pelure (flat, thick outlines)
 ```
 
 Colors live in `theme.css` (`--zeste-*` variables, scoped to the skin's elements): changing

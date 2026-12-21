@@ -6,7 +6,7 @@ with Nuxt without a banner flash.
 
 ```sh
 npm install @zeste/vue @zeste/core @zeste/services
-npx zeste add
+npx @zeste/cli add
 ```
 
 [Get started with Nuxt](https://anclavehq.github.io/zeste/docs/start/nuxt/) · MIT

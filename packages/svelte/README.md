@@ -6,7 +6,7 @@ without a banner flash.
 
 ```sh
 npm install @zeste/svelte @zeste/core @zeste/services
-npx zeste add
+npx @zeste/cli add
 ```
 
 [Get started with SvelteKit](https://anclavehq.github.io/zeste/docs/start/sveltekit/) · MIT
