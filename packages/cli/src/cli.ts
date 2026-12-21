@@ -6,8 +6,8 @@ import { init } from './init.ts';
 const HELP = `zeste — consent banner and preferences, ready to edit
 
 Usage:
-  npx zeste init [--out <file>] [--format module|script] [--dry-run] [--force]
-  npx zeste add [--framework svelte|react|vue] [--ui <lib>] [--style zeste|pelure] [--dir <folder>] [--force]
+  npx @zeste/cli init [--out <file>] [--format module|script] [--dry-run] [--force]
+  npx @zeste/cli add [--framework svelte|react|vue] [--ui <lib>] [--style zeste|pelure] [--dir <folder>] [--force]
 
 init: finds the services the project already uses (a tarteaucitron configuration, analytics
 snippets and video embeds pasted in pages) and writes their declaration for zeste.
@@ -117,7 +117,7 @@ if (positionals[0] === 'init' && !values.help) {
     console.log(`\n⚠ Your tarteaucitron cookie is shared with "${result.cookieDomain}": pass storage: cookieStorage({ domain: '${result.cookieDomain}' }) to createZeste().`);
   }
   if (values['dry-run']) console.log(`\n--- ${result.file}\n${result.source}`);
-  else if (result.written) console.log(`\n✔ ${result.file} written.${result.file.endsWith('.js') ? '' : ' Next: npx zeste add'}`);
+  else if (result.written) console.log(`\n✔ ${result.file} written.${result.file.endsWith('.js') ? '' : ' Next: npx @zeste/cli add'}`);
   else console.log(`\n= ${result.file} already exists (use --force to overwrite, or --dry-run to see the result)`);
   process.exit(0);
 }
