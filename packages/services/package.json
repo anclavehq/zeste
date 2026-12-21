@@ -1,6 +1,6 @@
 {
   "name": "@zeste/services",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "tarteaucitron.js service catalog, split into one lazily-loaded module per service",
   "type": "module",
   "license": "MIT",
