@@ -1,5 +1,15 @@
 # @zeste/services
 
+## 0.4.0
+
+### Minor Changes
+
+- bd25e1b: Catalog generated from tarteaucitron.js 1.40.0.
+
+### Patch Changes
+
+- @zeste/core@0.4.0
+
 ## 0.3.2
 
 ### Patch Changes

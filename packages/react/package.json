@@ -1,6 +1,6 @@
 {
   "name": "@zeste/react",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "React bindings for zeste: consent state hook, headless components, SSR-ready (Next.js App Router)",
   "type": "module",
   "license": "MIT",
