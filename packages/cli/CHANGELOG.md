@@ -1,5 +1,12 @@
 # zeste
 
+## 0.3.2
+
+### Patch Changes
+
+- 3b0c466: The help and the hint printed after `init` now give `npx @zeste/cli`, the package name on npm. `npx zeste` failed with a 404 in a project without the CLI installed.
+- @zeste/services@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes
